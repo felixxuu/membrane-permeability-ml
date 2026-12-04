@@ -2,7 +2,7 @@
 
 A comparative study of molecular permeability prediction across the blood-brain barrier, exploring the interface between statistical machine learning and physics-based modeling of membrane transport.
 
-**Interactive project site:** [Bilayer Spacetime](https://felixxuu.github.io/membrane-permeability-ml/) · [Chinese edition](https://felixxuu.github.io/membrane-permeability-ml/zh/)
+**Project website:** [Bilayer Spacetime](https://felixxuu.github.io/membrane-permeability-ml/)
 
 ## Scientific Context
 
