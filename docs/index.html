@@ -38,7 +38,6 @@ header{border-bottom-color:#34455580}
 .study-screen{
  background:linear-gradient(#111c28a8,#111b28ca),url('starfield.webp') 72% 63% / cover;
 }
-#cursor-trail{position:fixed;inset:0;width:100%;height:100%;z-index:4;pointer-events:none}
 #scene{touch-action:none}
 #scene:focus-visible{outline:2px solid var(--gold);outline-offset:-3px}
 @media(max-width:780px){.hero .stage{order:-1}.hero .view{height:clamp(285px,48vh,420px)}}
@@ -144,15 +143,6 @@ function draw(){
   const p=project(s.x+Math.sin(time+s.seed)*7,s.y+Math.cos(time*.8+s.seed)*5,s.z);
   objects.push({depth:p.depth,paint:()=>dot(p,s.r*p.k,p.depth>0?'#d2e3e964':'#d2e3e929')});
  }
- const trace=[];
- for(let i=31;i>=0;i--){const t=time-i*.048;if(t>=0)trace.push(project(...position(t)))}
- for(let i=1;i<trace.length;i++){
-  const a=trace[i-1],b=trace[i],alpha=i/trace.length;
-  objects.push({depth:b.depth,paint:()=>{
-   ctx.strokeStyle='rgba(228,196,145,'+alpha*.62+')';ctx.lineWidth=(.5+alpha*2.1)*b.k;
-   ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();
-  }});
- }
  for(const l of lipids){
   const {x,z,side,seed}=l;
   const wave=Math.sin(x*.019+z*.027+time*1.8)*4;
@@ -236,6 +226,5 @@ function frame(now){
 }
 sync();requestAnimationFrame(frame);
 </script>
-<script src="cursor-trail.js"></script>
 <script src="chapters.js"></script>
 </html>
