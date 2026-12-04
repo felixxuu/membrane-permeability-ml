@@ -2,6 +2,8 @@
 
 A comparative study of molecular permeability prediction across the blood-brain barrier, exploring the interface between statistical machine learning and physics-based modeling of membrane transport.
 
+**Interactive project site:** [Bilayer Spacetime](https://felixxuu.github.io/membrane-permeability-ml/) · [Chinese edition](https://felixxuu.github.io/membrane-permeability-ml/zh/)
+
 ## Scientific Context
 
 Membrane permeability is governed by well-understood physical processes — lipid-water partitioning, molecular diffusion, hydrogen-bond desolvation, cavity formation — that admit both mechanistic description (Abraham LFER, solution-diffusion theory, Stokes-Einstein) and data-driven prediction (molecular fingerprints, graph neural networks).

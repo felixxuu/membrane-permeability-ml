@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bilayer Spacetime · Membrane Permeability</title>
+<style>
+:root{color-scheme:dark;--ink:#e9eef0;--muted:#a0b1bd;--edge:#2b3a45;--silver:#d4e0e5;--gold:#e4c491}*{box-sizing:border-box}body{margin:0;background:#0c1319;color:var(--ink);font:15px/1.6 system-ui,sans-serif}main,header{max-width:1440px;margin:auto;padding-inline:clamp(18px,5vw,75px)}header{height:75px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #25313a}.brand{font-size:13px;letter-spacing:.13em;display:flex;align-items:center;gap:12px}.mark{width:16px;height:18px;border-block:2px solid var(--silver);transform:skewY(-24deg);position:relative}.mark:after{content:'';position:absolute;border-top:2px solid var(--silver);width:100%;top:6px}a{color:inherit;text-decoration:none}header a{font-size:13px;color:var(--muted)}header a:hover{color:white}.hero{display:grid;grid-template-columns:minmax(240px,.82fr) minmax(0,2fr);gap:clamp(22px,4vw,58px);align-items:center;padding-block:clamp(40px,7vh,86px) 34px}.eyebrow,.caption,.tag{font:11px/1.5 ui-monospace,monospace;letter-spacing:.15em}.eyebrow{color:var(--gold);margin:0 0 20px}h1{font-size:clamp(33px,4.1vw,64px);line-height:1.06;letter-spacing:-.08em;margin:0;font-weight:700}h1 span{color:var(--gold);display:block}.intro{color:#b5c3ca;max-width:30em;margin:24px 0}.formula{border-left:2px solid #907956;padding-left:16px;margin-top:29px}.formula strong{font:italic 25px Georgia,serif}.formula small{display:block;color:var(--muted);margin-top:4px;font-size:12px}.stage{border:1px solid #344651;border-radius:18px;overflow:hidden;background:#111b23;box-shadow:0 27px 70px #02060985,inset 0 1px 0 #cedfe518}.view{height:clamp(360px,58vh,620px);position:relative;overflow:hidden;background:radial-gradient(ellipse at 56% 45%,#2b414e,#17252f 58%,#101920 92%)}canvas{width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}canvas:active{cursor:grabbing}.overlay{pointer-events:none;position:absolute;inset:0}.caption{position:absolute;left:19px;top:17px;color:#dfebef}.caption:before{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 8px #e4c49155;margin-right:9px}.legend{position:absolute;left:19px;bottom:16px;display:flex;gap:13px;color:#bac9d1;font-size:11px;flex-wrap:wrap}.legend i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px}.hint{position:absolute;right:16px;top:17px;color:#a8b9c6;font-size:11px}.controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 15px;border-top:1px solid var(--edge)}button{color:inherit;background:#1a2833;border:1px solid #394c59;border-radius:7px;padding:7px 11px;font:inherit;font-size:12px;cursor:pointer}button:hover,button:focus-visible{border-color:var(--silver)}button[aria-pressed=true]{color:var(--gold);background:#293037;border-color:#847453}#play{min-width:78px}.track{height:3px;background:#30414d;overflow:hidden}.track span{display:block;height:100%;background:linear-gradient(90deg,#698c9e,var(--gold));width:0}.speeds{display:flex;gap:5px;margin-left:auto}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.step{text-align:left;padding:14px 17px;background:#111b23;border:1px solid var(--edge);border-radius:11px}.step .tag{display:block;color:#96aab7;font-size:10px}.step b{display:block;margin:3px 0;font-size:15px}.step small{color:#b1c0c8;font-size:12px}footer{margin:20px 0 30px;color:var(--muted);font-size:12px}@media(max-width:780px){.hero{grid-template-columns:1fr;gap:24px;padding-top:34px}.intro{margin:14px 0}.formula{margin-top:15px}.view{height:clamp(320px,55vh,510px)}}@media(max-width:480px){.steps{gap:6px}.step{padding:9px}.step small{font-size:11px}.hint{display:none}.controls{padding:9px;gap:4px}.speeds{gap:3px}.controls button{padding:6px 7px}header{height:55px}.brand{font-size:10px}}
+
+#physical-chapters{margin:64px 0 24px;scroll-margin-top:24px}
+#physical-chapters h2{font-size:clamp(30px,5vw,52px);letter-spacing:-.06em;margin:4px 0 18px}
+#chapter-tabs,#scene-tabs{display:flex;flex-wrap:wrap;gap:7px}
+#chapter-tabs button{font-size:14px;padding:9px 12px}
+.study-grid{margin-top:14px;display:grid;grid-template-columns:minmax(210px,1fr) minmax(0,2fr);border:1px solid #344651;border-radius:16px;overflow:hidden;background:#131e27}
+.study-copy{padding:22px}.study-copy h3{font-size:23px;margin:12px 0 6px}.study-copy p{color:#b6c4cc;margin:0 0 18px}
+.study-screen{background:radial-gradient(ellipse at 54% 42%,#283c49,#17232c 68%);min-width:0}
+.study-screen canvas{height:clamp(235px,34vw,350px);cursor:auto;touch-action:auto}
+.study-screen canvas:active{cursor:auto}
+.study-screen .controls{justify-content:flex-end}
+.project-links{display:flex;margin:22px 0 0}
+.project-links a{padding:8px 11px;border:1px solid var(--edge);border-radius:8px;background:#111b23;color:var(--silver);font-size:13px}
+.project-links a:hover,.project-links a:focus-visible{border-color:var(--gold);color:var(--gold)}
+.project-links .primary{color:var(--gold);border-color:#847453}
+.jump{display:inline-block;margin-top:24px;color:var(--silver);font-size:14px;border-bottom:1px solid #706044}
+@media(max-width:780px){.study-grid{grid-template-columns:1fr}.study-copy{padding:15px}#physical-chapters{margin-top:40px}}
+.header-links{display:flex;align-items:center;gap:clamp(10px,3vw,24px)}
+
+#scale-intro{position:absolute;inset:0;z-index:2;overflow:hidden;background:inherit;isolation:isolate}
+#scale-intro[hidden]{display:none}
+#scene{touch-action:none}
+#scene:focus-visible{outline:2px solid var(--gold);outline-offset:-3px}
+.scale-window{position:absolute;inset:0}
+.scale-window canvas{position:absolute;inset:0;cursor:default;touch-action:auto}
+.scale-window canvas:active{cursor:default}
+.scale-controls{position:absolute;inset:auto 17px 15px;display:flex;gap:12px;align-items:center;justify-content:space-between}
+#scale-label{color:var(--silver);font:11px/1.4 ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase}
+#scale-skip{background:#0c171dcc;border-color:#56707a99;color:var(--silver)}
+@media(max-width:780px){.hero .stage{order:-1}.hero .view{height:clamp(285px,48vh,420px)}}
+@media(prefers-reduced-motion:reduce){#scale-intro{display:none}}
+
+body{
+ background-color:#090f18;
+ background-image:linear-gradient(100deg,#080d16ed 0%,#080d16a6 45%,#0b14235c 100%),url('starfield.webp');
+ background-position:center,center top;
+ background-size:100% 100%,max(100%,1050px) auto;
+ background-repeat:no-repeat,repeat-y;
+}
+header{border-bottom-color:#34455580}
+.view{
+ background:radial-gradient(ellipse at 50% 49%,#20384736,#060c16ad 95%),url('starfield.webp') 72% 42% / cover;
+}
+.study-screen{
+ background:linear-gradient(#111c28a8,#111b28ca),url('starfield.webp') 72% 63% / cover;
+}
+#cursor-trail{position:fixed;inset:0;width:100%;height:100%;z-index:4;pointer-events:none}
+</style>
+<header><div class="brand"><i class="mark"></i> BILAYER SPACETIME</div><nav class="header-links" aria-label="Language and project links"><a href="zh/" lang="zh-Hans">中文版</a><a href="https://github.com/felixxuu/membrane-permeability-ml" target="_blank" rel="noopener">GitHub ↗</a></nav></header>
+<main>
+<section class="hero">
+<div><p class="eyebrow">BLOOD–BRAIN BARRIER RESEARCH</p><h1>Bilayer <span>Spacetime</span></h1><p class="intro">A machine-learning study of blood–brain barrier permeability, from molecular fingerprint baselines to physics-informed prediction.</p>
+<nav class="project-links" aria-label="GitHub project resources">
+<a class="primary" href="https://github.com/felixxuu/membrane-permeability-ml/blob/main/README.md">Project overview</a>
+</nav>
+<div class="formula"><strong>P ≈ K × D / h</strong><small>K partition coefficient · D membrane diffusivity · h effective membrane thickness</small></div><a class="jump" href="#physical-chapters">Explore the interactive physics</a></div>
+<div class="stage">
+<div class="view"><canvas id="scene" tabindex="0" aria-label="Passive diffusion animation. Drag or use the arrow keys to rotate the membrane."></canvas><div class="overlay"><div class="caption" id="phase">PARTITION / MEMBRANE ENTRY</div><div class="hint">Drag in any direction to rotate</div><div class="legend"><span><i style="background:#d4e0e5"></i>Hydrophilic heads</span><span><i style="background:#668798"></i>Hydrophobic tails</span><span><i style="background:#e4c491"></i>Tracer molecule</span></div></div>
+<div id="scale-intro" hidden>
+<div class="scale-window" role="region" aria-label="Brain tissue to cell membrane introduction">
+<canvas id="scale-scene" aria-hidden="true"></canvas>
+<div class="scale-controls"><span id="scale-label">Brain tissue</span><button id="scale-skip">Skip intro</button></div>
+</div>
+</div>
+</div>
+<div class="track" aria-hidden="true"><span id="progress"></span></div>
+<div class="controls"><button id="play">Pause</button><button id="reset">↺ Replay</button><div class="speeds" aria-label="Playback speed"><button data-speed=".5" aria-pressed="false">0.5×</button><button data-speed="1" aria-pressed="true">1×</button><button data-speed="1.5" aria-pressed="false">1.5×</button></div></div>
+</div>
+</section>
+<section class="steps" aria-label="Diffusion stages">
+<button class="step" data-time="0"><span class="tag">PARTITION</span><b>Membrane entry</b><small>Partition from water into lipids</small></button>
+<button class="step" data-time="4"><span class="tag">DIFFUSE</span><b>Diffusion in the bilayer</b><small>Move through the hydrophobic core</small></button>
+<button class="step" data-time="8"><span class="tag">EXIT</span><b>Membrane exit</b><small>Return to water on the other side</small></button>
+</section>
+<section id="physical-chapters" aria-labelledby="study-title">
+<p class="eyebrow">MOLECULE–MEMBRANE INTERACTION</p>
+<h2 id="study-title">The physics of membrane transport</h2>
+<nav id="chapter-tabs" aria-label="Physics chapters"></nav>
+<div class="study-grid">
+<div class="study-copy">
+<h3></h3>
+<p id="scene-description"></p>
+<div id="scene-tabs" aria-label="Animations in this chapter"></div>
+</div>
+<div class="study-screen">
+<canvas aria-label="The physics of membrane transport"></canvas>
+<div class="controls"><button id="study-replay">↺ Restart</button><button id="study-play">Pause</button></div>
+</div>
+</div>
+</section>
+<footer>Conceptual solution–diffusion illustration · Simplified molecules and trajectories · Ying (Felix) Xu</footer>
+</main>
+<script>
+const canvas=document.querySelector('canvas'), ctx=canvas.getContext('2d');
+const phase=document.querySelector('#phase'), progress=document.querySelector('#progress');
+const play=document.querySelector('#play');
+const steps=[...document.querySelectorAll('.step')];
+const names=['PARTITION / MEMBRANE ENTRY','DIFFUSE / WITHIN THE BILAYER','EXIT / BACK INTO WATER'];
+let width,height,dpr,time=0, speed=1, yaw=-.36, pitch=.48, drag=null, current=-1;
+let playing=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+const duration=12;
+const lipids=[], solvent=[];
+function noise(n){const value=Math.sin(n*127.1+4.2)*43758.5453;return value-Math.floor(value)}
+for(let z=0;z<8;z++)for(let x=0;x<15;x++)for(const side of [-1,1]){
+ const seed=1+x+z*15+(side+1)*80;
+ lipids.push({x:(x-7)*25+(noise(seed)-.5)*7,z:(z-3.5)*24+(x%2)*4,side,seed});
+}
+for(let i=1;i<=95;i++){
+ const side=i%2===0?1:-1;
+ solvent.push({x:(noise(i+500)-.5)*580,y:side*(63+noise(i+800)*125),z:(noise(i+1000)-.5)*360,r:.45+noise(i+1200)*1.9,seed:i});
+}
+function sprite(palette){
+ const c=document.createElement('canvas');c.width=c.height=64;
+ const g=c.getContext('2d'), light=g.createRadialGradient(22,18,1,34,35,33);
+ palette.forEach(([stop,color])=>light.addColorStop(stop,color));
+ g.fillStyle=light;g.beginPath();g.arc(32,32,31,0,Math.PI*2);g.fill();return c;
+}
+const heads=[
+ sprite([[0,'#f8fcfa'],[.27,'#dce8e9'],[.56,'#99b7c1'],[.83,'#5c7f8f'],[1,'#263b48']]),
+ sprite([[0,'#e9f3f5'],[.28,'#a2bdc8'],[.6,'#5a8194'],[.85,'#345262'],[1,'#172732']])
+];
+const amber=sprite([[0,'#fff2d9'],[.25,'#f3d9ad'],[.6,'#daac70'],[.86,'#a87949'],[1,'#58412d']]);
+const halo=document.createElement('canvas');halo.width=halo.height=100;
+const hctx=halo.getContext('2d'), hg=hctx.createRadialGradient(50,50,0,50,50,50);
+hg.addColorStop(0,'#e3ba8358');hg.addColorStop(.29,'#e3ba8338');hg.addColorStop(1,'#e3ba8300');hctx.fillStyle=hg;hctx.fillRect(0,0,100,100);
+function dot(p,r,color){ctx.fillStyle=color;ctx.beginPath();ctx.arc(p.x,p.y,r,0,Math.PI*2);ctx.fill()}
+function disc(p,r,img){ctx.drawImage(img,p.x-r,p.y-r,2*r,2*r)}
+function taper(v){return v*v*(3-2*v)}
+function position(t){
+ const nodes=[[-70,-145,20],[-45,-29,4],[40,31,-10],[65,144,8]];
+ const segment=Math.min(2,Math.floor(t/4)), fraction=(t-segment*4)/4, amount=taper(fraction);
+ const [a,b]=nodes.slice(segment,segment+2);
+ const coord=a.map((v,i)=>v+(b[i]-v)*amount);
+ coord[0]+=Math.sin(t*4.2)*Math.sin(Math.PI*fraction)*10;
+ coord[2]+=Math.cos(t*3.4)*Math.sin(Math.PI*fraction)*18;
+ return coord;
+}
+function draw(){
+ ctx.clearRect(0,0,width,height);
+ const scale=Math.min(width/485,height/365), cy=Math.cos(yaw), sy=Math.sin(yaw), cp=Math.cos(pitch), sp=Math.sin(pitch);
+ function project(x,y,z){
+  const xx=x*cy+z*sy, zz=z*cy-x*sy, yy=y*cp+zz*sp, depth=zz*cp-y*sp, k=scale*520/(520-depth);
+  return {x:width*.5+xx*k,y:height*.49+yy*k,k,depth};
+ }
+ ctx.lineWidth=1;ctx.strokeStyle='#afc6d512';
+ for(let i=0;i<15;i++){
+  const y=height*.13+i*height*.052;
+  ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(width,y);ctx.stroke();
+ }
+ const objects=[];
+ for(const s of solvent){
+  const p=project(s.x+Math.sin(time+s.seed)*7,s.y+Math.cos(time*.8+s.seed)*5,s.z);
+  objects.push({depth:p.depth,paint:()=>dot(p,s.r*p.k,p.depth>0?'#d2e3e964':'#d2e3e929')});
+ }
+ const trace=[];
+ for(let i=31;i>=0;i--){const t=time-i*.048;if(t>=0)trace.push(project(...position(t)))}
+ for(let i=1;i<trace.length;i++){
+  const a=trace[i-1],b=trace[i],alpha=i/trace.length;
+  objects.push({depth:b.depth,paint:()=>{
+   ctx.strokeStyle='rgba(228,196,145,'+alpha*.62+')';ctx.lineWidth=(.5+alpha*2.1)*b.k;
+   ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();
+  }});
+ }
+ for(const l of lipids){
+  const {x,z,side,seed}=l;
+  const wave=Math.sin(x*.019+z*.027+time*1.8)*4;
+  const sway=Math.sin(time*2+seed)*2;
+  const p=project(x+sway,side*38+wave,z);
+  const size=(6.9+noise(seed)*1.4)*p.k;
+  objects.push({depth:p.depth,paint:()=>{
+   ctx.globalAlpha=.68+Math.max(0,Math.min(.32,(p.depth+60)/530));
+   for(const fork of [-1,1]){
+    const start=project(x+sway+fork*2.2,side*34+wave,z);
+    const elbow=project(x+fork*5+sway,side*20+wave,z+fork*2);
+    const kink=project(x+fork*8+sway*1.8,side*10+wave,z+fork*5);
+    const end=project(x+fork*5+sway*2,side*2+wave,z+fork*6);
+    ctx.lineCap='round';ctx.lineJoin='round';
+    ctx.beginPath();ctx.moveTo(start.x,start.y);ctx.lineTo(elbow.x,elbow.y);ctx.lineTo(kink.x,kink.y);ctx.lineTo(end.x,end.y);
+    ctx.lineWidth=3.1*p.k;ctx.strokeStyle=side<0?'#476576':'#3e5d6e';ctx.stroke();
+    ctx.lineWidth=1.25*p.k;ctx.strokeStyle=side<0?'#92adba':'#7797a7';ctx.stroke();
+   }
+   disc(p,size,heads[side<0?0:1]);ctx.globalAlpha=1;
+  }});
+ }
+ const [mx,my,mz]=position(time), p=project(mx,my,mz);
+ objects.push({depth:p.depth+12,paint:()=>{
+  const fade=Math.min(1,time*4,(duration-time)*4);ctx.globalAlpha=.35+.65*fade;
+  disc(p,50*p.k,halo);
+  ctx.strokeStyle='#e4c49175';ctx.lineWidth=1;
+  ctx.beginPath();ctx.arc(p.x,p.y,(18+Math.sin(time*4)*2)*p.k,0,Math.PI*2);ctx.stroke();
+  for(let j=0;j<3;j++){
+   const a=time*2+j*Math.PI*2/3;
+   const q=project(mx+Math.cos(a)*10,my+Math.sin(a)*8,mz+Math.cos(a+1)*7);
+   ctx.strokeStyle='#f2d7ab';ctx.lineWidth=2*p.k;
+   ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke();disc(q,4.2*q.k,amber);
+  }
+  disc(p,7.8*p.k,amber);ctx.globalAlpha=1;
+ }});
+ objects.sort((a,b)=>a.depth-b.depth).forEach(o=>o.paint());
+ const next=Math.min(2,Math.floor(time/4));
+ if(next!==current){current=next;phase.textContent=names[next];steps.forEach((step,i)=>step.setAttribute('aria-pressed',i===next))}
+ progress.style.width=(time/duration*100)+'%';
+}
+function resize(){
+ ({width,height}=canvas.getBoundingClientRect());
+ dpr=Math.min(2,devicePixelRatio||1);
+ canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);
+ ctx.setTransform(dpr,0,0,dpr,0,0);draw();
+}
+function sync(){play.textContent=playing?'Pause':'Play'}
+function seek(t){time=t;draw()}
+play.onclick=()=>{playing=!playing;sync()};
+document.querySelector('#reset').onclick=()=>{playing=true;sync();seek(0)};
+steps.forEach(step=>step.onclick=()=>seek(Number(step.dataset.time)));
+const speeds=[...document.querySelectorAll('[data-speed]')];
+speeds.forEach(button=>button.onclick=()=>{speed=Number(button.dataset.speed);speeds.forEach(b=>b.setAttribute('aria-pressed',b===button))});
+function rotateView(dx,dy){
+ yaw=(yaw+dx*.008)%(Math.PI*2);
+ pitch=Math.max(-1.47,Math.min(1.47,pitch+dy*.008));
+ draw();
+}
+canvas.onpointerdown=e=>{
+ if(!e.isPrimary||e.button!==0)return;
+ drag={id:e.pointerId,x:e.clientX,y:e.clientY};
+ canvas.setPointerCapture(e.pointerId);
+};
+canvas.onpointermove=e=>{
+ if(!drag||e.pointerId!==drag.id)return;
+ rotateView(e.clientX-drag.x,e.clientY-drag.y);
+ drag.x=e.clientX;drag.y=e.clientY;
+};
+canvas.onlostpointercapture=e=>{if(drag?.id===e.pointerId)drag=null};
+canvas.onkeydown=e=>{
+ const turns={ArrowLeft:[-18,0],ArrowRight:[18,0],ArrowUp:[0,-18],ArrowDown:[0,18]};
+ const delta=turns[e.key];
+ if(!delta)return;
+ e.preventDefault();rotateView(...delta);
+};
+new ResizeObserver(resize).observe(canvas);
+let introHolding=false;
+let last=performance.now();
+function frame(now){
+ if(playing&&width&&!introHolding){time=(time+Math.min(.04,(now-last)/1000)*speed)%duration;draw()}
+ last=now;requestAnimationFrame(frame);
+}
+sync();requestAnimationFrame(frame);
+</script>
+<script src="intro.js"></script>
+<script src="cursor-trail.js"></script>
+<script src="chapters.js"></script>
+</html>
